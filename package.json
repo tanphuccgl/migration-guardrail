@@ -1,0 +1,143 @@
+{
+  "name": "migration-guardrail",
+  "displayName": "PostgreSQL Migration Review \u2014 Migration Guardrail",
+  "description": "Review PostgreSQL migrations locally for destructive and potentially blocking changes before release.",
+  "version": "1.0.0",
+  "publisher": "phuc-apps",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Linters",
+    "Database",
+    "Other"
+  ],
+  "keywords": [
+    "postgresql",
+    "migration",
+    "sql",
+    "database",
+    "review",
+    "lint"
+  ],
+  "main": "./extension.js",
+  "icon": "assets/icon.png",
+  "license": "SEE LICENSE IN LICENSE",
+  "activationEvents": [
+    "onLanguage:sql"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "migrationGuardrail.reviewFile",
+        "title": "Migration Guardrail: Review Current PostgreSQL Migration"
+      },
+      {
+        "command": "migrationGuardrail.reviewFolder",
+        "title": "Migration Guardrail Pro: Review Migration Folder"
+      },
+      {
+        "command": "migrationGuardrail.reviewSampleRelease",
+        "title": "Migration Guardrail Pro: Review Safe Sample Release"
+      },
+      {
+        "command": "migrationGuardrail.openReport",
+        "title": "Migration Guardrail Pro: Open Last Release Report"
+      },
+      {
+        "command": "migrationGuardrail.baselineFinding",
+        "title": "Migration Guardrail Pro: Baseline One Last Finding"
+      },
+      {
+        "command": "migrationGuardrail.createSample",
+        "title": "Migration Guardrail: Open Safe Sample Migrations"
+      },
+      {
+        "command": "migrationGuardrail.activatePro",
+        "title": "Migration Guardrail: Activate Pro License"
+      },
+      {
+        "command": "migrationGuardrail.deactivatePro",
+        "title": "Migration Guardrail: Deactivate Pro License"
+      },
+      {
+        "command": "migrationGuardrail.plans",
+        "title": "Migration Guardrail: View Pro Plans"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "migrationGuardrail.reviewFile",
+          "when": "editorLangId == sql",
+          "group": "navigation@10"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Migration Guardrail",
+      "properties": {
+        "migrationGuardrail.severityOverrides": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "enum": [
+              "error",
+              "warning",
+              "information",
+              "off"
+            ]
+          },
+          "description": "Override known rule IDs only. Unknown keys are ignored."
+        },
+        "migrationGuardrail.baseline": {
+          "type": "array",
+          "default": [],
+          "maxItems": 500,
+          "items": {
+            "type": "object",
+            "required": [
+              "fingerprint",
+              "reason"
+            ],
+            "properties": {
+              "fingerprint": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "reason": {
+                "type": "string",
+                "maxLength": 200
+              }
+            }
+          },
+          "description": "Pro: suppress an exact finding fingerprint with a documented reason. Never contains SQL text."
+        }
+      }
+    }
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": false
+  },
+  "scripts": {
+    "test": "node --test core.test.js",
+    "package": "npx @vscode/vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "pgsql-ast-parser": "12.0.2"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "3.7.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tanphuccgl/migration-guardrail.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tanphuccgl/migration-guardrail/issues"
+  },
+  "homepage": "https://github.com/tanphuccgl/migration-guardrail#readme"
+}

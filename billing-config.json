@@ -1,0 +1,18 @@
+{
+  "organizationId": "0dd93b74-27ff-4773-9ebc-8e7378f685f9",
+  "benefitId": "f7be081d-a497-44d5-af99-4cdc6f04d7da",
+  "plans": {
+    "week": {
+      "cents": 199,
+      "url": "https://buy.polar.sh/polar_cl_84aZsQBtPemkI3kQq2nKSS5FXcUdLBxmdBKvw1v5l7F"
+    },
+    "year": {
+      "cents": 999,
+      "url": "https://buy.polar.sh/polar_cl_tiuMAqBxVTGd3OZ2Q8TB1xNO2DPDgtjAmaWkV1tsf53"
+    },
+    "lifetime": {
+      "cents": 1999,
+      "url": "https://buy.polar.sh/polar_cl_XjiP4G0qHrBS3GpKeFJlPSaxG0v7WAmW7Z8J345E821"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+"use strict";
+const vscode=require("vscode"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+exports.run=async()=>{
+ const root=__dirname,results=[],ext=vscode.extensions.getExtension("phuc-apps.migration-guardrail"),{reviewSql}=require("./core.js");assert(ext,"Extension registered");await ext.activate();
+ const source=`-- words in comments do not count: DROP TABLE fake;\nUPDATE public.accounts SET email=lower(email);\nALTER TABLE public.accounts DROP COLUMN legacy;\nSELECT 'TRUNCATE audit;';\n`;
+ const doc=await vscode.workspace.openTextDocument({language:"sql",content:source});await vscode.window.showTextDocument(doc,{preview:false});const free=await vscode.commands.executeCommand("migrationGuardrail.reviewFile");assert.equal(free.findings,2);assert.equal(free.coverage,0);const ds=vscode.languages.getDiagnostics(doc.uri);assert.deepEqual(ds.map(d=>d.code),["PG003","PG004"]);assert(ds.every(d=>d.range.start.line===1||d.range.start.line===2));results.push("Native command: exact editor diagnostics, comments and quoted content ignored");
+ const sampleUri=await vscode.commands.executeCommand("migrationGuardrail.createSample");const sample=await vscode.workspace.openTextDocument(vscode.Uri.parse(sampleUri));assert(sample.isUntitled);assert(sample.getText().includes("synthetic; never executed"));results.push("Native command: synthetic untitled sample opened without execution");
+ const pro=reviewSql("BEGIN; CREATE INDEX CONCURRENTLY ix ON t(id); COMMIT; ALTER TABLE t ADD COLUMN tenant uuid NOT NULL;",{pro:true,file:"002.sql"});assert.deepEqual(pro.findings.map(x=>x.ruleId),["PG102","PG103"]);assert.equal(pro.coverage.length,0);results.push("Native host: Pro transaction and staged-backfill core classified");
+ const unsupported=reviewSql("DELETE FROM x USING y WHERE x.id=y.id",{pro:true,file:"003.sql"});assert.equal(unsupported.complete,false);assert.equal(unsupported.coverage.length,1);results.push("Native host: unsupported syntax visibly marks coverage incomplete");
+ fs.mkdirSync(path.join(root,"reports"),{recursive:true});fs.writeFileSync(path.join(root,"reports/host-tests.json"),JSON.stringify({passed:true,results},null,2));console.log("MIGRATION_GUARDRAIL_HOST_PASS");
+};

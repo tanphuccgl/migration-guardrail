@@ -1,0 +1,5 @@
+Copyright 2026 Phuc Apps. All rights reserved.
+
+Permission is granted to install and use Migration Guardrail's free features without charge. Optional Pro features require a valid Migration Guardrail Pro license purchased through Polar. Each Pro license allows up to three installations. Weekly and yearly subscriptions renew until canceled; lifetime is a one-time purchase for the current product. This license does not grant redistribution or resale. pgsql-ast-parser and its transitive dependencies are licensed separately under their included licenses.
+
+The software is provided as-is, without warranties. Static review is incomplete and cannot prove a migration safe for a particular PostgreSQL version, schema, workload, lock timeout, data distribution, or deployment process. Always test, back up, and use an appropriate release plan. Mandatory consumer rights are unaffected.
